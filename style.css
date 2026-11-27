@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 40%, #d4fc79 80%, #96e6a1 100%);
+  overflow: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+/* Container Animasi Kelopak Bunga */
+.petals-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -10%;
+  font-size: 1.5rem;
+  opacity: 0.85;
+  animation: fall linear infinite;
+}
+
+.petal:nth-child(1) { left: 8%; animation-duration: 9s; animation-delay: 0s; font-size: 1.4rem; }
+.petal:nth-child(2) { left: 18%; animation-duration: 12s; animation-delay: 2s; font-size: 1.7rem; }
+.petal:nth-child(3) { left: 28%; animation-duration: 8s; animation-delay: 4s; font-size: 1.2rem; }
+.petal:nth-child(4) { left: 40%; animation-duration: 11s; animation-delay: 1s; font-size: 1.6rem; }
+.petal:nth-child(5) { left: 52%; animation-duration: 10s; animation-delay: 3s; font-size: 1.3rem; }
+.petal:nth-child(6) { left: 63%; animation-duration: 13s; animation-delay: 0.5s; font-size: 1.8rem; }
+.petal:nth-child(7) { left: 74%; animation-duration: 9.5s; animation-delay: 2.5s; font-size: 1.4rem; }
+.petal:nth-child(8) { left: 84%; animation-duration: 11.5s; animation-delay: 4.5s; font-size: 1.5rem; }
+.petal:nth-child(9) { left: 92%; animation-duration: 8.5s; animation-delay: 1.5s; font-size: 1.2rem; }
+.petal:nth-child(10) { left: 46%; animation-duration: 14s; animation-delay: 5s; font-size: 1.6rem; }
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) translateX(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(50vh) rotate(180deg) translateX(25px);
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) translateX(-25px);
+    opacity: 0.3;
+  }
+}
+
+/* Kartu Utama Tema Spring */
+.spring-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  padding: 40px 32px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(219, 112, 147, 0.25);
+}
+
+.flower-badge {
+  display: inline-block;
+  background: #ffe4ec;
+  color: #c2185b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  color: #4a2c40;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #6d5364;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+/* Susunan 3 Tombol Berurutan */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-decoration: none;
+  padding: 15px 24px;
+  border-radius: 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-icon {
+  font-size: 1.25rem;
+}
+
+/* Warna Pastel Cerah Musim Semi untuk Masing-masing Tombol */
+.btn-lamaran {
+  background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+}
+
+.btn-ppt {
+  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}
+
+.btn-web {
+  background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(219, 112, 147, 0.35);
+  filter: brightness(1.04);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .spring-card {
+    padding: 32px 22px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
